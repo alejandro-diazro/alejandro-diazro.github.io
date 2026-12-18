@@ -1,120 +1,77 @@
 import React, { useState } from 'react';
 import MainBanner from '../Header/MainBanner';
-import shelleyManorItem from '../../assets/shelleyManor.jpg';
-import elysiumItem from '../../assets/elysium.png';
-import ivaoItem from '../../assets/ivao.png';
-import chronosItem from '../../assets/chronos.png';
-import keyboardItem from '../../assets/keyboard.png';
-import archeryItem from '../../assets/archeryscorer.png';
-import hicrewItem from '../../assets/hicrew.png';
-import { Link } from 'react-router-dom';
+import { useLanguage, Rich } from '../../LanguageContext';
 import './portfolio.css';
-import ShelleyManorDetail from "./Projects/ShelleyManorDetail";
-import ElisiumEngineDetail from "./Projects/ElisiumEngineDetail";
-import KeyboardDetail from "./Projects/KeyboardDetail";
-import ChronosDetail from "./Projects/ChronosDetail";
-import IvaoDetail from "./Projects/IvaoDetail";
-import ArcheryDetail from "./Projects/ArcheryDetail";
-import HiCrewDetail from "./Projects/HiCrewDetail";
-
-const projects = [
-    {
-        title: 'Shelley Manor',
-        image: shelleyManorItem,
-        size: 'medium',
-        detailComponent: ShelleyManorDetail,
-    },
-    {
-        title: 'Elysium Engine',
-        image: elysiumItem,
-        size: 'small',
-        detailComponent: ElisiumEngineDetail,
-    },
-    {
-        title: 'Keyboard Party',
-        image: keyboardItem,
-        size: 'small',
-        detailComponent: KeyboardDetail,
-    },
-    {
-        title: 'The Son of Chronos',
-        image: chronosItem,
-        size: 'medium',
-        detailComponent: ChronosDetail,
-    },
-    {
-        title: 'Archery Scorer',
-        image: archeryItem,
-        size: 'small',
-        detailComponent: ArcheryDetail,
-    },
-    {
-        title: 'Web 2.0 IVAO Spain',
-        image: ivaoItem,
-        size: 'small',
-        detailComponent: IvaoDetail,
-    },
-    {
-        title: 'HiCrew!',
-        image: hicrewItem,
-        size: 'small',
-        detailComponent: HiCrewDetail,
-    },
-];
+import projects, { localise } from './projectsData';
+import ProjectDetail from './ProjectDetail';
 
 const Portfolio = () => {
+    const { t, language } = useLanguage();
     const [selectedProject, setSelectedProject] = useState(null);
 
-    const handleCardClick = (project) => {
+    const select = (project) => {
         setSelectedProject(project);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
     };
 
-    const handleBackClick = () => {
-        setSelectedProject(null);
-    };
+    const index = selectedProject ? projects.indexOf(selectedProject) : -1;
+    const previous = projects[(index - 1 + projects.length) % projects.length];
+    const next = projects[(index + 1) % projects.length];
 
     return (
         <>
             <MainBanner
-                title="Portfolio"
+                title={t('portfolioTitle')}
                 description=""
                 showButton={true}
-                buttonText={selectedProject ? "Back to Portfolio" : "Go to Home"}
-                onButtonClick={selectedProject ? handleBackClick : null}
+                buttonText={selectedProject ? t('backToPortfolio') : t('goHome')}
+                onButtonClick={selectedProject ? () => select(null) : null}
             />
 
             {selectedProject ? (
-                <selectedProject.detailComponent onBack={handleBackClick}/>
+                <ProjectDetail
+                    project={selectedProject}
+                    previous={previous}
+                    next={next}
+                    onBack={() => select(null)}
+                    onSelect={select}
+                />
             ) : (
                 <>
-                <div className="portfolio about-me">
-                    <h2>About Me</h2>
-                    <p>My name is <b>Alejandro Díaz Rodríguez</b>, I'm <b>22 years old</b> and I'm from Tenerife, in the beautiful <b>Canary Islands</b> . I am a videogame programmer, a field in which I find immense satisfaction. Since I was a child, I have felt a deep passion for videogames, and this passion has been divided into two main areas: <b>gameplay and graphics</b>.</p>
-                    <p>I am constantly looking for <b>new ways to improve my skills and expand my knowledge in the field of game development</b>, and I am always willing to face new challenges that allow me to grow professionally and contribute to the evolution of this exciting industry.</p>
-                </div>
-                <div className="header-grid">
-                    {projects.map((project, index) => (
-                        <div
-                            key={index}
-                            className={`header-grid-card card ${project.size === 'large' ? 'large' : project.size === 'medium' ? 'medium' : 'small'}`}
-                            onClick={() => handleCardClick(project)}
-                        >
-                            {project.image && (
-                                <img src={project.image} alt={project.title} className="card-image"/>
-                            )}
-                            <h3>{project.title}</h3>
-                            {project.description && <p>{project.description}</p>}
-                            <Link to="#" className="card-link" onClick={(e) => e.preventDefault()}>
-                                See more about project
-                            </Link>
-                        </div>
-                    ))}
-                </div>
+                    <div className="portfolio about-me">
+                        <h2>{t('aboutMe')}</h2>
+                        <p><Rich text={t('about1')} /></p>
+                        <p><Rich text={t('about2')} /></p>
+                    </div>
+                    <div className="project-grid">
+                        {projects.map((project, index) => (
+                            <div
+                                key={project.id}
+                                className={`header-grid-card card project-card${index === 0 ? ' featured' : ''}`}
+                                role="button"
+                                tabIndex={0}
+                                onClick={() => select(project)}
+                                onKeyDown={(e) => {
+                                    if (e.key === 'Enter' || e.key === ' ') {
+                                        e.preventDefault();
+                                        select(project);
+                                    }
+                                }}
+                            >
+                                <img src={project.image} alt={project.title} className={`card-image${project.fit === 'contain' ? ' fit-contain' : ''}`} loading="lazy" />
+                                <h3>{project.title}</h3>
+                                <ul className="tags">
+                                    {project.tags.map((tag) => <li key={tag}>{tag}</li>)}
+                                </ul>
+                                <p>{localise(project.summary, language)}</p>
+                                <span className="card-link" aria-hidden="true">{t('seeMoreProject')}</span>
+                            </div>
+                        ))}
+                    </div>
                 </>
             )}
         </>
     );
 };
-
 
 export default Portfolio;

@@ -1,40 +1,40 @@
 import React from 'react';
-import profileItem from '../../assets/test.jpg';
 import { Link } from 'react-router-dom';
 import shelleyManorItem from '../../assets/shelleyManor.jpg';
 import keyboardItem from '../../assets/keyboard-logo.png';
 import './header.css'
+import { useLanguage } from '../../LanguageContext';
 import MainBanner from "./MainBanner";
 
 const cards = [
     {
-        title: 'My portfolio',
-        description: 'Know more about me and my projects',
+        title: 'cardPortfolio',
+        description: 'cardPortfolioDesc',
         link: '/portfolio',
         size: 'medium',
     },
     {
-        title: 'Blog',
-        description: 'Sometimes I feel like writing',
+        title: 'cardBlog',
+        description: 'cardBlogDesc',
         link: '/blog',
         size: 'small',
     },
     {
-        title: 'My last game',
-        description: 'Shelley Manor on Steam',
+        title: 'cardLastGame',
+        description: 'cardLastGameDesc',
         link: 'https://store.steampowered.com/app/2999270/Shelley_Manor/',
         image: shelleyManorItem,
         size: 'large',
     },
     {
-        title: 'Archery Scorer',
-        description: 'Web for archery scoring',
-        link: 'https://alejandro-diazro.github.io/archery-scorer/',
+        title: 'cardArchery',
+        description: 'cardArcheryDesc',
+        link: 'https://score.arquerosdelcentenero.com/',
         size: 'small',
     },
     {
         title: 'HiCrew!',
-        description: 'Virtual airline management system website',
+        description: 'cardHicrewDesc',
         link: 'https://alejandro-diazro.github.io/hicrew/',
         size: 'small',
     },
@@ -44,8 +44,8 @@ const cards = [
         size: 'small',
     },
     {
-        title: 'My next game',
-        description: 'Add it to the whitelist',
+        title: 'cardNextGame',
+        description: 'cardNextGameDesc',
         link: 'https://store.steampowered.com/app/3754830/Keyboard_Party/',
         image: keyboardItem,
         size: 'large',
@@ -61,7 +61,7 @@ const cards = [
         size: 'small',
     },
     {
-        title: 'Resume (CV)',
+        title: 'cardResume',
         link: 'https://alejandro-diazro.github.io/CV.pdf',
         size: 'medium',
     },
@@ -69,6 +69,7 @@ const cards = [
 ];
 
 const Header = () => {
+    const { t } = useLanguage();
     const isAbsoluteUrl = (url) => {
         return /^https?:\/\//.test(url);
     };
@@ -76,8 +77,8 @@ const Header = () => {
     return (
         <>
             <MainBanner
-                title="Hi!"
-                description="I am Alejandro, a programmer, and at this moment I’m probably sleeping, programming, or studying law."
+                title={t('hi')}
+                description={t('intro')}
                 showButton={false}
             />
                 <div className="header-grid">
@@ -87,17 +88,17 @@ const Header = () => {
                             className={`header-grid-card card ${card.size === 'large' ? 'large' : card.size === 'medium' ? 'medium' : 'small'}`}
                         >
                             {card.image && (
-                                <img src={card.image} alt={card.title} className="card-image"/>
+                                <img src={card.image} alt={t(card.title)} className="card-image"/>
                             )}
-                            <h3>{card.title}</h3>
-                            {card.description && <p>{card.description}</p>}
+                            <h3>{t(card.title)}</h3>
+                            {card.description && <p>{t(card.description)}</p>}
                             {isAbsoluteUrl(card.link) ? (
                                 <a href={card.link} target="_blank" rel="noopener noreferrer" className="card-link">
-                                    See more
+                                    {t('seeMore')}
                                 </a>
                             ) : (
                                 <Link to={card.link} className="card-link">
-                                    See more
+                                    {t('seeMore')}
                                 </Link>
                             )}
                         </div>
