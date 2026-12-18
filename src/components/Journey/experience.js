@@ -68,7 +68,7 @@ const experience = [
             {
                 title: { en: 'Public Relations (Spain)', es: 'Relaciones Públicas (España)' },
                 start: '2025-12',
-                end: null,
+                end: '2026-12',
                 type: volunteerRemote,
                 summary: {
                     en: 'Volunteer-based role focused on community growth and social media management for IVAO Spain.',
