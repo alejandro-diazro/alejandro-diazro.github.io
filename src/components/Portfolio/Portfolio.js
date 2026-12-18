@@ -44,10 +44,10 @@ const Portfolio = () => {
                         <p><Rich text={t('about2')} /></p>
                     </div>
                     <div className="project-grid">
-                        {projects.map((project, index) => (
+                        {projects.map((project) => (
                             <div
                                 key={project.id}
-                                className={`header-grid-card card project-card${index === 0 ? ' featured' : ''}`}
+                                className={`header-grid-card card project-card${project.featured ? ' featured' : ''}`}
                                 role="button"
                                 tabIndex={0}
                                 onClick={() => select(project)}
@@ -58,7 +58,7 @@ const Portfolio = () => {
                                     }
                                 }}
                             >
-                                <img src={project.image} alt={project.title} className={`card-image${project.fit === 'contain' ? ' fit-contain' : ''}`} loading="lazy" />
+                                <img src={project.image} alt={project.title} className={`card-image${project.fit === 'contain' ? ' fit-contain' : ''}`} style={project.imageBackground ? { background: project.imageBackground } : undefined} loading="lazy" />
                                 <h3>{project.title}</h3>
                                 <ul className="tags">
                                     {project.tags.map((tag) => <li key={tag}>{tag}</li>)}

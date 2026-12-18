@@ -53,7 +53,7 @@ const ProjectDetail = ({ project, previous, next, onBack, onSelect }) => {
     return (
         <article className="project">
             <header className="project-hero">
-                <img src={project.image} alt={project.title} className={`project-cover${project.fit === 'contain' ? ' fit-contain' : ''}`} />
+                <img src={project.image} alt={project.title} className={`project-cover${project.fit === 'contain' ? ' fit-contain' : ''}`} style={project.imageBackground ? { background: project.imageBackground } : undefined} />
                 <div className="project-hero-body">
                     <h2>{project.title}</h2>
                     <ul className="tags">
@@ -78,6 +78,9 @@ const ProjectDetail = ({ project, previous, next, onBack, onSelect }) => {
 
             <section className="portfolio">
                 <h2>{t('overview')}</h2>
+                {project.embed && (
+                    <iframe className="itch-embed" src={project.embed.src} title={project.embed.title} loading="lazy" />
+                )}
                 {project.video && <Video src={project.video.src} title={project.video.title} />}
                 {project.about.map((paragraph, i) => (
                     <p key={i}><Rich text={l(paragraph)} /></p>

@@ -15,6 +15,7 @@ const translations = {
         navHome: 'Home',
         navPortfolio: 'Portfolio',
         navBlog: 'Blog',
+        navJourney: 'Journey',
         footer: 'Made with React by Diazro <3 Tenerife',
         switchToDark: 'Switch to dark theme',
         switchToLight: 'Switch to light theme',
@@ -29,6 +30,17 @@ const translations = {
         cardPortfolioDesc: 'Know more about me and my projects',
         cardBlog: 'Blog',
         cardBlogDesc: 'Sometimes I feel like writing',
+        cardTeidokuDesc: 'Sudoku roguelike, play it free on itch.io',
+        cardJourney: 'My journey',
+        cardJourneyDesc: 'Where I have worked',
+        journeyTitle: 'My journey',
+        journeyIntro: 'The places I have worked and volunteered, and what I did there.',
+        year: 'year',
+        years: 'years',
+        month: 'month',
+        months: 'months',
+        present: 'Present',
+        upcoming: 'Upcoming',
         cardLastGame: 'My last game',
         cardLastGameDesc: 'Shelley Manor on Steam',
         cardArchery: 'Archery Scorer',
@@ -58,6 +70,7 @@ const translations = {
         navHome: 'Inicio',
         navPortfolio: 'Portfolio',
         navBlog: 'Blog',
+        navJourney: 'Trayectoria',
         footer: 'Hecho con React por Diazro <3 Tenerife',
         switchToDark: 'Cambiar a tema oscuro',
         switchToLight: 'Cambiar a tema claro',
@@ -72,6 +85,17 @@ const translations = {
         cardPortfolioDesc: 'Conoce más sobre mí y mis proyectos',
         cardBlog: 'Blog',
         cardBlogDesc: 'A veces me apetece escribir',
+        cardTeidokuDesc: 'Roguelike de sudoku, juégalo gratis en itch.io',
+        cardJourney: 'Mi trayectoria',
+        cardJourneyDesc: 'Dónde he trabajado',
+        journeyTitle: 'Mi trayectoria',
+        journeyIntro: 'Los lugares donde he trabajado y colaborado como voluntario, y lo que hice en ellos.',
+        year: 'año',
+        years: 'años',
+        month: 'mes',
+        months: 'meses',
+        present: 'Actualidad',
+        upcoming: 'Próximamente',
         cardLastGame: 'Mi último juego',
         cardLastGameDesc: 'Shelley Manor en Steam',
         cardArchery: 'Archery Scorer',
@@ -131,12 +155,17 @@ export const useLanguage = () => useContext(LanguageContext);
 
 // Renders **bold** markers and [text](url) links from a string.
 export const Rich = ({ text }) =>
-    text.split(/(\*\*[^*]+\*\*|\[[^\]]+\]\([^)]+\))/).map((part, i) => {
+    text.split(/(\*\*[^*]+\*\*|\*[^*]+\*|\[[^\]]+\]\([^)]+\))/).map((part, i) => {
+        const italic = part.match(/^\*([^*]+)\*$/);
+        if (italic && !part.startsWith('**')) return <i key={i}>{italic[1]}</i>;
         const bold = part.match(/^\*\*([^*]+)\*\*$/);
         if (bold) return <b key={i}>{bold[1]}</b>;
         const link = part.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
         if (link) {
-            return <a key={i} href={link[2]} target="_blank" rel="noopener noreferrer">{link[1]}</a>;
+            const external = /^https?:\/\//.test(link[2]);
+            return external
+                ? <a key={i} href={link[2]} target="_blank" rel="noopener noreferrer">{link[1]}</a>
+                : <a key={i} href={link[2]}>{link[1]}</a>;
         }
         return part;
     });

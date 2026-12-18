@@ -5,6 +5,8 @@ import chronosItem from '../../assets/chronos.png';
 import keyboardItem from '../../assets/keyboard.png';
 import archeryItem from '../../assets/archeryscorer.png';
 import hicrewItem from '../../assets/hicrew.png';
+import teidokuItem from '../../assets/teidoku.png';
+import teidokuScreenshot from '../../assets/teidoku-screenshot.png';
 import SMmap from '../../assets/shelley-map.gif';
 import SMnote from '../../assets/shelley-note.gif';
 import SMcontroller from '../../assets/shelley-controller.gif';
@@ -23,7 +25,53 @@ export const localise = (value, language) =>
  */
 const projects = [
     {
+        id: 'teidoku',
+        featured: true,
+        fit: 'contain',
+        imageBackground: '#fff5e1',
+        title: 'Teidoku',
+        image: teidokuItem,
+        tags: ['Godot', 'HTML5', 'Game Jam'],
+        summary: {
+            en: 'Sudoku roguelike where you dismantle the puzzle instead of solving it.',
+            es: 'Roguelike de sudoku en el que desmontas el puzle en lugar de resolverlo.',
+        },
+        team: { en: '1 (solo)', es: '1 (en solitario)' },
+        duration: { en: 'Tranki Jam #1', es: 'Tranki Jam #1' },
+        dates: { en: 'September 2026', es: 'septiembre de 2026' },
+        links: [
+            { label: { en: 'Play on itch.io', es: 'Jugar en itch.io' }, url: 'https://diazro.itch.io/teidoku' },
+        ],
+        embed: { src: 'https://itch.io/embed/5051356?dark=true', title: 'Teidoku on itch.io' },
+        about: [
+            {
+                en: 'An arcade Sudoku roguelike inspired by the hypnotic feel and scoring mechanics of **Balatro**. Rather than solving the puzzle, you dismantle it: cells are cleared one at a time, and every removal has to be a unique logical deduction.',
+                es: 'Un roguelike arcade de sudoku inspirado en la sensación hipnótica y las mecánicas de puntuación de **Balatro**. En lugar de resolver el puzle, lo desmontas: las casillas se vacían de una en una y cada eliminación tiene que ser una deducción lógica única.',
+            },
+            {
+                en: 'Between rounds there is a shop to strengthen your run, permanent curses that pile up as you reach progression milestones and an emergency deadlock protocol for when the board leaves you with no way out.',
+                es: 'Entre rondas hay una tienda para reforzar tu partida, maldiciones permanentes que se acumulan al alcanzar hitos de progreso y un protocolo de emergencia para cuando el tablero te deja sin salida.',
+            },
+            {
+                en: 'Teidoku was made for **Tranki Jam #1**, whose theme was *Return*, using a restricted colour palette. It is free and playable in the browser on [itch.io](https://diazro.itch.io/teidoku). You can also read [how I made it](#/blog).',
+                es: 'Teidoku se hizo para la **Tranki Jam #1**, cuyo tema era *Return* (volver), con una paleta de colores restringida. Es gratis y se puede jugar en el navegador en [itch.io](https://diazro.itch.io/teidoku). También puedes leer [cómo lo hice](#/blog).',
+            },
+        ],
+        roleHeading: { en: 'My goals in this project', es: 'Mis objetivos en este proyecto' },
+        role: {
+            en: 'I went into the jam with three clear goals.',
+            es: 'Entré en la jam con tres objetivos claros.',
+        },
+        features: [
+            { icon: '🎮', title: { en: 'Learn Godot', es: 'Aprender Godot' }, text: { en: 'My first project with the Godot engine, built from scratch during the jam.', es: 'Mi primer proyecto con el motor Godot, construido desde cero durante la jam.' } },
+            { icon: '🚀', title: { en: 'Ship it', es: 'Terminarlo' }, text: { en: 'Deliver a finished, fully playable build instead of a prototype.', es: 'Entregar una versión terminada y totalmente jugable en lugar de un prototipo.' } },
+            { icon: '✨', title: { en: 'Have fun', es: 'Divertirme' }, text: { en: 'Enjoy the creative process and experiment with a new take on Sudoku.', es: 'Disfrutar del proceso creativo y experimentar con una nueva forma de entender el sudoku.' } },
+        ],
+        gallery: [teidokuItem, teidokuScreenshot],
+    },
+    {
         id: 'shelley-manor',
+        featured: true,
         title: 'Shelley Manor',
         image: shelleyManorItem,
         tags: ['Unreal Engine 5.2'],

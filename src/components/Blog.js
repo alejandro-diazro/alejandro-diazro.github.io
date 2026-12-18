@@ -3,8 +3,10 @@ import { FaArrowLeft, FaClock } from 'react-icons/fa6';
 import MainBanner from './Header/MainBanner';
 import { Rich, useLanguage } from '../LanguageContext';
 import { localise } from './Portfolio/projectsData';
-import posts from './blogData';
+import blogPosts from './blogData';
 import './blog.css';
+
+const posts = [...blogPosts].sort((a, b) => b.date.localeCompare(a.date));
 
 const Blog = () => {
     const { t, language } = useLanguage();
@@ -57,6 +59,33 @@ const Blog = () => {
                                         <li key={j}><Rich text={l(item)} /></li>
                                     ))}
                                 </ul>
+                            );
+                        }
+                        if (block.type === 'img') {
+                            return (
+                                <img
+                                    key={i}
+                                    className="post-image"
+                                    src={`${process.env.PUBLIC_URL}${block.src}`}
+                                    alt={l(block.alt)}
+                                    loading="lazy"
+                                />
+                            );
+                        }
+                        if (block.type === 'table') {
+                            return (
+                                <div className="post-table-wrap" key={i}>
+                                    <table className="post-table">
+                                        <thead>
+                                            <tr>{block.head.map((cell, j) => <th key={j}>{l(cell)}</th>)}</tr>
+                                        </thead>
+                                        <tbody>
+                                            {block.rows.map((row, r) => (
+                                                <tr key={r}>{row.map((cell, j) => <td key={j}>{l(cell)}</td>)}</tr>
+                                            ))}
+                                        </tbody>
+                                    </table>
+                                </div>
                             );
                         }
                         return <p key={i}><Rich text={l(block.text)} /></p>;

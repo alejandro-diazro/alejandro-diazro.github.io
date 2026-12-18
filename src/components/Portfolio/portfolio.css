@@ -377,3 +377,10 @@
     .project-card.featured h3 { font-size: 1.5rem; }
     .project-card.featured .card-link { width: 100%; justify-self: stretch; }
 }
+
+.portfolio iframe.itch-embed {
+    height: 167px;
+    max-width: 552px;
+    display: block;
+    margin: 0 auto;
+}

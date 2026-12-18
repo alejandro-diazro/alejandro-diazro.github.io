@@ -2,6 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import shelleyManorItem from '../../assets/shelleyManor.jpg';
 import keyboardItem from '../../assets/keyboard-logo.png';
+import teidokuItem from '../../assets/teidoku.png';
 import './header.css'
 import { useLanguage } from '../../LanguageContext';
 import MainBanner from "./MainBanner";
@@ -39,16 +40,23 @@ const cards = [
         size: 'small',
     },
     {
-        title: 'GitHub',
-        link: 'https://github.com/alejandro-diazro',
-        size: 'small',
+        title: 'Teidoku',
+        description: 'cardTeidokuDesc',
+        link: 'https://diazro.itch.io/teidoku',
+        image: teidokuItem,
+        size: 'medium',
     },
     {
         title: 'cardNextGame',
         description: 'cardNextGameDesc',
         link: 'https://store.steampowered.com/app/3754830/Keyboard_Party/',
         image: keyboardItem,
-        size: 'large',
+        size: 'small',
+    },
+    {
+        title: 'GitHub',
+        link: 'https://github.com/alejandro-diazro',
+        size: 'small',
     },
     {
         title: 'X',
@@ -63,7 +71,13 @@ const cards = [
     {
         title: 'cardResume',
         link: 'https://alejandro-diazro.github.io/CV.pdf',
-        size: 'medium',
+        size: 'small',
+    },
+    {
+        title: 'cardJourney',
+        description: 'cardJourneyDesc',
+        link: '/journey',
+        size: 'small',
     },
 
 ];
