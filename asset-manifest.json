@@ -1,7 +1,7 @@
 {
   "files": {
-    "main.css": "/static/css/main.61acc649.css",
-    "main.js": "/static/js/main.8b458401.js",
+    "main.css": "/static/css/main.c9def617.css",
+    "main.js": "/static/js/main.0355e5d0.js",
     "static/media/shelley-controller.gif": "/static/media/shelley-controller.a6af2281fbe6a941dd4f.gif",
     "static/media/shelley-map.gif": "/static/media/shelley-map.dd2ac25af9b733a97edb.gif",
     "static/media/shelley-note.gif": "/static/media/shelley-note.1a39a83cf40e0aef7fab.gif",
@@ -22,11 +22,11 @@
     "static/media/teidoku.png": "/static/media/teidoku.ea82125c776a89f30b68.png",
     "static/media/teidoku-screenshot.png": "/static/media/teidoku-screenshot.72e2aae9dd1bfc9d73fc.png",
     "index.html": "/index.html",
-    "main.61acc649.css.map": "/static/css/main.61acc649.css.map",
-    "main.8b458401.js.map": "/static/js/main.8b458401.js.map"
+    "main.c9def617.css.map": "/static/css/main.c9def617.css.map",
+    "main.0355e5d0.js.map": "/static/js/main.0355e5d0.js.map"
   },
   "entrypoints": [
-    "static/css/main.61acc649.css",
-    "static/js/main.8b458401.js"
+    "static/css/main.c9def617.css",
+    "static/js/main.0355e5d0.js"
   ]
 }
